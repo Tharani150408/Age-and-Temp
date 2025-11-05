@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Age Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #74ebd5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      width: 350px;
+      text-align: center;
+    }
+    h2 {
+      color: #333;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background-color: #4c4eaf;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    .btn-reset {
+      background-color: #f44336;
+      color: white;
+    }
+    .btn-reset:hover {
+      background-color: #d32f2f;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h4>Age Calculator</h4>
+    <label for="birthDate">Enter Birth Date:</label>
+    <input type="date" id="birthDate">
+
+    <label for="ageType">Select Option:</label>
+    <select id="ageType" onchange="toggleTargetDate()">
+      <option value="current">Current Age</option>
+      <option value="specific">Age at Specific Date</option>
+    </select>
+
+    <div id="targetDateContainer" style="display:none;">
+      <label for="targetDate">Select Target Date:</label>
+      <input type="date" id="targetDate">
+    </div>
+
+    <button onclick="calculateAge()">Calculate Age</button>
+<button class="btn-reset" onclick="resetFields()">Reset</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function toggleTargetDate() {
+      const ageType = document.getElementById("ageType").value;
+      document.getElementById("targetDateContainer").style.display = 
+        ageType === "specific" ? "block" : "none";
+    }
+
+    function calculateAge() {
+      const birthDate = new Date(document.getElementById("birthDate").value);
+      const ageType = document.getElementById("ageType").value;
+      const resultDiv = document.getElementById("result");
+
+      if (isNaN(birthDate.getTime())) {
+        resultDiv.textContent = " Please enter your birth date.";
+        return;
+      }
+
+      let targetDate = new Date();
+      if (ageType === "specific") {
+        const specificDateValue = document.getElementById("targetDate").value;
+        if (!specificDateValue) {
+          resultDiv.textContent = "Please select a target date.";
+          return;
+        }
+        targetDate = new Date(specificDateValue);
+      }
+
+      if (targetDate < birthDate) {
+        resultDiv.textContent = " Target date cannot be before birth date.";
+        return;
+      }
+
+      let years = targetDate.getFullYear() - birthDate.getFullYear();
+      let months = targetDate.getMonth() - birthDate.getMonth();
+      let days = targetDate.getDate() - birthDate.getDate();
+
+      if (days < 0) {
+        months--;
+        const prevMonth = new Date(targetDate.getFullYear(), targetDate.getMonth(), 0);
+        days += prevMonth.getDate();
+      }
+
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+
+      resultDiv.textContent = ` Age: ${years} years, ${months} months, and ${days} days`;
+    }
+    function resetFields() {
+      document.getElementById("birthDate").value="";
+      document.getElementById("ageType").value = "current";
+      document.getElementById("targetDate").value = "";
+      document.getElementById("targetDateContainer").style.display = "none";
+      document.getElementById("result").textContent = "";
+    }
+  </script>
+</body>
+</html>

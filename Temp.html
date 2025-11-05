@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temperature Converter</title>
+  <style>
+    body {
+      background: #fcb69f;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background-color: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      width: 350px;
+      text-align: center;
+    }
+    h4 {
+      color: #333;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background-color: #2196F3;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover {
+      background-color: #d2c319;
+    }
+    .btn-reset {
+      background-color: #1daa32;
+    }
+    .btn-reset:hover {
+      background-color: #d32f2f;
+    }
+    .result {
+      margin-top: 15px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #222;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h4>Temperature Converter</h4>
+
+    <label for="tempInput">Enter Temperature:</label>
+    <input type="number" id="tempInput" placeholder="Enter value">
+
+    <label for="fromUnit">From:</label>
+    <select id="fromUnit" onchange="updateToUnit()">
+      <option value="C">Celsius (°C)</option>
+      <option value="F">Fahrenheit (°F)</option>
+      <option value="K">Kelvin (K)</option>
+    </select>
+
+    <label for="toUnit">To:</label>
+    <select id="toUnit">
+      <option value="C">Celsius (°C)</option>
+      <option value="F">Fahrenheit (°F)</option>
+      <option value="K">Kelvin (K)</option>
+    </select>
+
+    <button onclick="convertTemp()">Convert</button>
+    <button class="btn-reset" onclick="resetConverter()">Reset</button>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function updateToUnit() {
+      const fromUnit = document.getElementById("fromUnit").value;
+      const toUnitSelect = document.getElementById("toUnit");
+
+      
+      const units = [
+        { value: "C", label: "Celsius (°C)" },
+        { value: "F", label: "Fahrenheit (°F)" },
+        { value: "K", label: "Kelvin (K)" }
+      ];
+
+      
+      toUnitSelect.innerHTML = "";
+
+    
+      units.forEach(unit => {
+        if (unit.value !== fromUnit) {
+          const option = document.createElement("option");
+          option.value = unit.value;
+          option.textContent = unit.label;
+          toUnitSelect.appendChild(option);
+        }
+      });
+    }
+
+    function convertTemp() {
+
+      const inputValue = parseFloat(document.getElementById("tempInput").value);
+      const fromUnit = document.getElementById("fromUnit").value;
+      const toUnit = document.getElementById("toUnit").value;
+      const resultDiv = document.getElementById("result");
+
+      if (isNaN(inputValue) ) {
+        resultDiv.textContent = "Please enter a valid number.";
+        return;
+      }
+      else if(inputValue>=1000){
+        alert("Please enter the two digit number");
+      }
+      let celsius;
+
+    
+      if (fromUnit === "C") {
+        celsius = inputValue;
+      } else if (fromUnit === "F") {
+        celsius = (inputValue - 32) * 5 / 9;
+      } else if (fromUnit === "K") {
+        celsius = inputValue - 273.15;
+      }
+
+      let result;
+
+      
+      if (toUnit === "C") {
+        result = celsius;
+      } else if (toUnit === "F") {
+        result = (celsius * 9 / 5) + 32;
+      } else if (toUnit === "K") {
+        result = celsius + 273.15;
+      }
+
+      resultDiv.textContent = `${inputValue}°${fromUnit} = ${result.toFixed(2)}°${toUnit}`;
+    }
+
+    function resetConverter() {
+      document.getElementById("tempInput").value = "";
+      document.getElementById("fromUnit").value = "C";
+      updateToUnit(); 
+      document.getElementById("result").textContent = "";
+    }
+
+
+    updateToUnit();
+  </script>
+</body>
+</html>
